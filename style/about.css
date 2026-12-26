@@ -1,0 +1,258 @@
+/* style/about.css — 关于页专属（依赖 base.css） */
+
+.about-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 860px;
+  margin: 0 auto 3rem;
+  width: 100%;
+}
+
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.2rem;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+.about-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+
+.about-card h3 {
+  color: var(--brand);
+  margin: 1.8rem 0 0.8rem;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.about-card h3:first-child { margin-top: 0; }
+
+.about-card p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 1.02rem;
+  margin-bottom: 1rem;
+}
+
+.about-card .profile-header { margin-bottom: 1.5rem; }
+
+.site-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+.site-meta-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+.site-meta-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.3px;
+}
+.site-meta-value {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.timeline {
+  list-style: none;
+  padding-left: 0;
+  margin: 1rem 0 0;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--border-strong);
+}
+.timeline li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 1.2rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.timeline li:last-child { margin-bottom: 0; }
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--brand);
+}
+.timeline-date {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--brand);
+  margin-bottom: 0.2rem;
+}
+
+.license-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.license-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+}
+.license-card h5 {
+  color: var(--brand);
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.license-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+.contact-row .btn {
+  width: auto;
+  margin-bottom: 0;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.9rem;
+}
+
+/* Git 提交图（VSCode 风格） */
+.git-graph {
+  margin-top: 1.2rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.86rem;
+  max-height: 460px;
+  overflow-y: auto;
+}
+.git-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 1rem;
+  transition: background 0.15s ease;
+}
+.git-row:hover { background: var(--surface-hover); }
+
+.git-graph-col {
+  flex: 0 0 24px;
+  position: relative;
+  height: 22px;
+}
+.git-graph-col::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--border-strong);
+}
+.git-row:first-child .git-graph-col::before { top: 50%; }
+.git-row:last-child .git-graph-col::before { bottom: 50%; }
+.git-graph-col::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--brand);
+  border: 2px solid var(--surface-2);
+  z-index: 1;
+}
+.git-row.merge .git-graph-col::after {
+  background: var(--surface-2);
+  border-color: var(--brand);
+}
+
+.git-hash {
+  flex: 0 0 auto;
+  color: var(--brand);
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.git-msg {
+  flex: 1 1 auto;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.git-meta {
+  flex: 0 0 auto;
+  color: var(--text-faint);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.git-branch-tag {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 10px;
+  background: rgba(100, 255, 218, 0.15);
+  color: var(--brand);
+  border: 1px solid var(--border);
+}
+.git-graph-empty,
+.git-graph-error {
+  padding: 1rem;
+  color: var(--text-faint);
+  font-style: italic;
+}
+.git-graph-error { color: var(--danger); }
+
+@media (max-width: 768px) {
+  .about-card { padding: 1.6rem; }
+  .about-main { gap: 1.2rem; }
+  .site-meta { grid-template-columns: 1fr; }
+  .contact-row .btn { flex: 1; justify-content: center; min-width: 140px; }
+  .about-card h3 { font-size: 1.2rem; }
+  .git-meta { display: none; }
+  .git-msg { font-size: 0.82rem; }
+}
+@media (max-width: 480px) {
+  .about-card { padding: 1.2rem; }
+  .about-card p { font-size: 0.95rem; }
+  .timeline li { padding-left: 1.8rem; }
+  .contact-row { flex-direction: column; }
+  .contact-row .btn { width: 100%; }
+}

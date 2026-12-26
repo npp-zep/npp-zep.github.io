@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>关于本站 —— npp-zep</title>
+  <link rel="stylesheet" href="style/base.css">
+  <link rel="stylesheet" href="style/about.css">
+  <link rel="stylesheet" href="style/bg-only.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/206399566?v=4">
+</head>
+
+<body>
+  <div class="loading" id="loading"><div class="spinner"></div></div>
+
+  <div class="bg-container" id="bgContainer">
+    <div class="bg-overlay"></div>
+    <img src="assets/pic/bg.png" alt="背景" class="bg-image" id="bgImage">
+  </div>
+
+  <button class="bg-toggle" id="bgToggle" title="只看背景"><i class="fas fa-eye"></i></button>
+
+  <div class="container">
+    <header>
+      <h1>关于本站<small>npp-zep.github.io</small></h1>
+      <p class="tagline">一个学生的代码笔记与实验场</p>
+    </header>
+
+    <main class="about-main">
+      <section class="about-card">
+        <div class="profile-header">
+          <img src="https://avatars.githubusercontent.com/u/206399566?v=4" alt="头像" class="avatar">
+          <h2>这个站是什么</h2>
+        </div>
+        <p>这是一个由个人维护的静态站点，用来存放学习笔记、工具脚本和零散的技术思考。没有后端，没有框架，所有页面都是手写 HTML + CSS + 原生 JS，托管在 GitHub Pages 上。</p>
+
+        <div class="site-meta">
+          <div class="site-meta-item">
+            <span class="site-meta-label">建站时间</span>
+            <span class="site-meta-value">2026 年 5 月</span>
+          </div>
+          <div class="site-meta-item">
+            <span class="site-meta-label">技术栈</span>
+            <span class="site-meta-value">HTML / CSS / 原生 JS</span>
+          </div>
+          <div class="site-meta-item">
+            <span class="site-meta-label">托管</span>
+            <span class="site-meta-value">GitHub Pages</span>
+          </div>
+          <div class="site-meta-item">
+            <span class="site-meta-label">最后更新</span>
+            <span class="site-meta-value" id="lastUpdated">--</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-card">
+        <h3><i class="fas fa-user"></i> 关于我</h3>
+        <p>一名对编程和开源社区有极大兴趣的学生，正在探索社区协作与工具开发。日常写 Web 页面和 Lua 小工具，偶尔折腾 C 和 Python。</p>
+
+        <h3><i class="fas fa-clock"></i> 站点时间线</h3>
+        <ul class="timeline">
+          <li>
+            <span class="timeline-date">2024</span>
+            搭建 GitHub Pages 静态站，完成首页与文章导航
+          </li>
+          <li>
+            <span class="timeline-date">2024</span>
+            接入 Markdown 阅读器、代码高亮与主题切换
+          </li>
+          <li>
+            <span class="timeline-date">2025</span>
+            重构样式为 CSS 变量体系，支持明暗主题与「只看背景」模式
+          </li>
+        </ul>
+      </section>
+
+      <section class="about-card">
+        <h3><i class="fas fa-code-branch"></i> 提交历史</h3>
+        <p>以下为 <code>main</code> 分支最近 30 条提交，按时间倒序排列，数据来自 GitHub Commits API。</p>
+        <div class="git-graph" id="gitGraph"></div>
+      </section>
+
+      <section class="about-card">
+        <h3><i class="fas fa-balance-scale"></i> 许可协议</h3>
+        <div class="license-grid">
+          <div class="license-card">
+            <h5>代码 · MIT</h5>
+            <p>站点全部代码以 MIT 协议开源，欢迎参考、复制和贡献，保留版权声明即可。</p>
+          </div>
+          <div class="license-card">
+            <h5>文章 · CC BY-NC-SA 4.0</h5>
+            <p>文章内容采用署名—非商业性使用—相同方式共享协议，转载请注明出处。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-card">
+        <h3><i class="fas fa-envelope"></i> 联系与反馈</h3>
+        <p>发现问题或有建议，欢迎通过 GitHub Issue 反馈，或直接到仓库提 PR。</p>
+        <div class="contact-row">
+          <a href="https://github.com/npp-zep" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://github.com/npp-zep/npp-zep.github.io/issues" target="_blank" rel="noopener" class="btn"><i class="fas fa-bug"></i> 反馈问题</a>
+          <a href="index.html" class="btn"><i class="fas fa-home"></i> 返回首页</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>遵循 <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener" class="license-link">MIT 协议</a></p>
+      <p class="footer-note">全部代码开源，欢迎参考和贡献！<a href="https://github.com/npp-zep/npp-zep.github.io" target="_blank" rel="noopener">查看源代码</a></p>
+    </footer>
+  </div>
+
+  <button class="theme-switcher" id="themeSwitcher"><i class="fas fa-moon" id="themeIcon"></i></button>
+
+  <script src="script/core/theme.js"></script>
+  <script src="script/app-index.js"></script>
+  <script src="script/app-about.js"></script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9563c78e021e4638be152aec28488051"}'></script>
+</body>
+
+</html>
